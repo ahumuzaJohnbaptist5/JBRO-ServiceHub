@@ -45,3 +45,29 @@ Example POST body:
 Allowed status values: `pending`, `in_progress`, `completed`.
 
 **Note:** Level 1 stores records in memory. Records reset on server restart. PostgreSQL persistence and authentication will be implemented in later levels. Do not store real customer details in this demo.
+
+## Level 2 Task 1 — React frontend (Vite)
+
+The original `frontend/` remains available for Level 1 evidence. The new component-based dashboard lives in `react-frontend/`.
+
+Start the backend in the first terminal:
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+Open a second terminal from the repository root:
+
+```powershell
+cd react-frontend
+npm install
+npm run dev
+```
+
+Open the local address shown by Vite (typically http://localhost:5173). Vite proxies requests beginning with `/api` to Express on port 5000.
+
+The React frontend implements reusable components, hooks-based state, dynamic API calls, loading/error states, create/delete operations, status updates, and responsive layouts. Use `npm run build` inside `react-frontend` to check the production bundle.
+
+**Important:** The backend currently stores repairs only in memory, and access is not yet authenticated. Keep all data synthetic until database persistence and authentication are added in subsequent tasks.
