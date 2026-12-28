@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JBRO ServiceHub repair management dashboard" />
+  <title>JBRO ServiceHub | Repair Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="./index.html"><span class="brand-mark">J</span><span><strong>JBRO</strong><small>ServiceHub</small></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav><a class="nav-link active" href="#dashboard">▦ &nbsp; Dashboard</a><a class="nav-link" href="#repairs">⚒ &nbsp; Repair requests</a><a class="nav-link" href="#new-repair">＋ &nbsp; New request</a></nav>
+      <div class="side-bottom"><span class="status-dot"></span> Level 1 · Frontend demo</div>
+    </aside>
+    <main id="dashboard" class="main">
+      <header class="topbar"><div><span class="eyebrow">REPAIR MANAGEMENT</span><h1>Service dashboard</h1><p>Manage every repair request from one place.</p></div><a class="primary-link" href="#new-repair">+ New repair</a></header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section class="stats" aria-label="Repair overview">
+        <article class="stat"><span>Total repairs</span><strong id="totalCount">—</strong><small>All requests</small></article>
+        <article class="stat"><span>Pending</span><strong id="pendingCount">—</strong><small>Awaiting service</small></article>
+        <article class="stat"><span>In progress</span><strong id="progressCount">—</strong><small>Currently being repaired</small></article>
+        <article class="stat"><span>Completed</span><strong id="completedCount">—</strong><small>Ready for collection</small></article>
+      </section>
+      <div class="content-grid">
+        <section id="repairs" class="panel repairs-panel">
+          <div class="panel-heading"><div><h2>Repair requests</h2><p>Track and update service jobs</p></div><button id="refreshBtn" class="secondary-btn" type="button">↻ Refresh</button></div>
+          <div class="filters"><label class="search-wrap"><span class="sr-only">Search repairs</span><input id="searchInput" type="search" placeholder="Search customer, device or issue…" /></label><label><span class="sr-only">Filter by status</span><select id="statusFilter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label></div>
+          <div class="table-scroll"><table><thead><tr><th>Customer / device</th><th>Issue</th><th>Status</th><th>Actions</th></tr></thead><tbody id="repairRows"><tr><td colspan="4" class="empty">Loading repairs…</td></tr></tbody></table></div>
+        </section>
+        <section id="new-repair" class="panel form-panel">
+          <div class="panel-heading"><div><h2>New repair request</h2><p>Register a device for servicing</p></div></div>
+          <form id="repairForm">
+            <label for="customerName">Customer name</label><input id="customerName" name="customerName" required maxlength="120" placeholder="e.g. Alex K." />
+            <label for="device">Device model</label><input id="device" name="device" required maxlength="150" placeholder="e.g. HP EliteBook 840 G2" />
+            <label for="issue">Reported issue</label><textarea id="issue" name="issue" required maxlength="500" rows="4" placeholder="Describe the fault…"></textarea>
+            <button class="submit-btn" id="submitBtn" type="submit">Create repair request</button>
+          </form>
+          <p class="form-note">Demo only: repair records are stored in server memory and reset when the backend restarts. Do not enter real customer data.</p>
+        </section>
+      </div>
+      <footer>JBRO ServiceHub · Codveda Full-Stack Development Internship</footer>
+    </main>
+  </div>
+</body>
+</html>
