@@ -1,21 +1,47 @@
 # JBRO ServiceHub
 
-A computer repair and service management system, developed progressively for the Codveda Full-Stack Development Internship.
+A computer repair and service management system developed for the Codveda Full-Stack Development Internship.
 
 ## Internship roadmap
+- Level 1: development environment, REST API, HTML/CSS/JavaScript frontend
+- Level 2: React frontend, JWT authentication and authorization, PostgreSQL integration
+- Level 3: full-stack deployment, Socket.io communication, GraphQL
 
-- Level 1: development environment, REST API, and HTML/CSS/JavaScript frontend.
-- Level 2: React frontend, JWT authentication and role-based authorization, and PostgreSQL database integration.
-- Level 3: full-stack deployment, Socket.io real-time communication, and GraphQL API.
+## Requirements
+Node.js 18 or newer and npm.
 
-## Planned technology stack
+## Run the Level 1 backend
 
-Node.js, Express, React, PostgreSQL, Prisma, Socket.io, and GraphQL.
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
 
-## Getting started
+Visit http://localhost:5000 to verify the server. Run `npm test` to execute API tests.
 
-The first implementation will be a REST API for computer repair requests, with GET, POST, PUT, and DELETE endpoints.
+## API routes
 
-## Status
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | / | Welcome message |
+| GET | /api/repairs | List repairs |
+| GET | /api/repairs/:id | Get one repair |
+| POST | /api/repairs | Create repair |
+| PUT | /api/repairs/:id | Update repair |
+| DELETE | /api/repairs/:id | Delete repair |
 
-Repository initialized. API implementation and tests are next.
+Example POST body:
+
+```json
+{
+  "customerName": "Test Customer",
+  "device": "HP EliteBook 840 G2",
+  "issue": "No power"
+}
+```
+
+Allowed status values: `pending`, `in_progress`, `completed`.
+
+**Note:** Level 1 stores records in memory. Records reset on server restart. PostgreSQL persistence and authentication will be implemented in later levels. Do not store real customer details in this demo.
