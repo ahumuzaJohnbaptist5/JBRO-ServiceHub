@@ -71,3 +71,7 @@ Open the local address shown by Vite (typically http://localhost:5173). Vite pro
 The React frontend implements reusable components, hooks-based state, dynamic API calls, loading/error states, create/delete operations, status updates, and responsive layouts. Use `npm run build` inside `react-frontend` to check the production bundle.
 
 **Important:** The backend currently stores repairs only in memory, and access is not yet authenticated. Keep all data synthetic until database persistence and authentication are added in subsequent tasks.
+
+## Level 2 — Authentication and PostgreSQL (in progress)
+
+The next-version backend is in [`backend-v2/`](backend-v2/README.md). It adds Prisma/PostgreSQL persistence and JWT authentication with CUSTOMER, TECHNICIAN, and ADMIN permissions. It runs separately on port 5001, so Level 1 and the current React demo remain functional on port 5000. **Follow the backend-v2 README for database setup.** The React login integration is a subsequent step; do not point the current React client to v2 yet.
