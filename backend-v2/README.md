@@ -33,13 +33,13 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 Paste the result as `JWT_SECRET` in `.env` and **never commit this file**.
 
 ```powershell
-npx prisma migrate dev --name init
+npm run db:deploy
 npm run db:generate
 npm test
 npm run dev
 ```
 
-The server listens on http://localhost:5001 by default. The Prisma migration command creates tables and indexes from `prisma/schema.prisma`. **Commit generated migration SQL** after verifying it locally; migrations have not yet been run here, and a live database connection has not been tested.
+The server listens on http://localhost:5001 by default. The committed initial migration creates tables and indexes matching `prisma/schema.prisma`. Migrations have not been executed against your PostgreSQL server yet; verify the database connection and schema locally.
 
 ## Auth endpoints
 
