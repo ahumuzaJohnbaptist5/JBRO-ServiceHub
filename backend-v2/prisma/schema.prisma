@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  TECHNICIAN
+  ADMIN
+}
+
+enum RepairStatus {
+  pending
+  in_progress
+  completed
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(120)
+  email         String   @unique @db.VarChar(255)
+  passwordHash  String
+  role          Role     @default(CUSTOMER)
+  createdAt     DateTime @default(now())
+  repairs       Repair[]
+
+  @@index([role])
+}
+
+model Repair {
+  id           Int          @id @default(autoincrement())
+  customerName String       @db.VarChar(120)
+  device       String       @db.VarChar(150)
+  issue        String       @db.VarChar(500)
+  status       RepairStatus @default(pending)
+  ownerId      Int
+  owner        User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([ownerId, status])
+  @@index([status, createdAt])
+}
